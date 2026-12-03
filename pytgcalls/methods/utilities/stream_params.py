@@ -17,6 +17,7 @@ class StreamParams:
     @staticmethod
     async def get_stream_params(
         stream: str | Path | InputDevice | Stream | None,
+        playback_id: str | None = None,
     ) -> MediaDescription:
         if stream is not None:
             if isinstance(stream, (str, Path, InputDevice)):
@@ -29,11 +30,12 @@ class StreamParams:
                     'MediaStream or a raw Stream',
                 )
 
-        return StreamParams._parse_stream_description(stream)  # type: ignore
+        return StreamParams._parse_stream_description(stream, playback_id)  # type: ignore
 
     @staticmethod
     def _parse_media_description(
         media: AudioStream | VideoStream | None,
+        playback_id: str | None = None,
     ) -> AudioDescription | VideoDescription | None:
         if media is not None:
             if isinstance(media, AudioStream):
@@ -43,6 +45,7 @@ class StreamParams:
                     sample_rate=media.parameters.bitrate,
                     channel_count=media.parameters.channels,
                     keep_open=False,
+                    playback_id=playback_id or '',
                 )
             elif isinstance(media, VideoStream):
                 return VideoDescription(
@@ -58,10 +61,12 @@ class StreamParams:
     @staticmethod
     def _parse_stream_description(
         stream: Stream | None,
+        playback_id: str | None = None,
     ) -> MediaDescription:
         return MediaDescription(
             microphone=StreamParams._parse_media_description(
                 None if stream is None else stream.microphone,
+                playback_id,
             ),
             speaker=StreamParams._parse_media_description(
                 None if stream is None else stream.speaker,
