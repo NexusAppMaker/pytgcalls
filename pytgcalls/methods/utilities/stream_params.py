@@ -39,14 +39,15 @@ class StreamParams:
     ) -> AudioDescription | VideoDescription | None:
         if media is not None:
             if isinstance(media, AudioStream):
-                return AudioDescription(
+                description = AudioDescription(
                     media_source=media.media_source,
                     input=media.path,
                     sample_rate=media.parameters.bitrate,
                     channel_count=media.parameters.channels,
                     keep_open=False,
-                    playback_id=playback_id or '',
                 )
+                description.playback_id = playback_id or ''
+                return description
             elif isinstance(media, VideoStream):
                 return VideoDescription(
                     media_source=media.media_source,
