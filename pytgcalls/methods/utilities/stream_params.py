@@ -49,7 +49,7 @@ class StreamParams:
                 description.playback_id = playback_id or ''
                 return description
             elif isinstance(media, VideoStream):
-                return VideoDescription(
+                description = VideoDescription(
                     media_source=media.media_source,
                     input=media.path,
                     width=media.parameters.width,
@@ -57,6 +57,8 @@ class StreamParams:
                     fps=media.parameters.frame_rate,
                     keep_open=False,
                 )
+                description.playback_id = playback_id or ''
+                return description
         return None
 
     @staticmethod
@@ -74,9 +76,13 @@ class StreamParams:
             ),
             camera=StreamParams._parse_media_description(
                 None if stream is None else stream.camera,
+                playback_id if stream is not None and stream.microphone is None else None,
             ),
             screen=StreamParams._parse_media_description(
                 None if stream is None else stream.screen,
+                playback_id
+                if stream is not None and stream.microphone is None and stream.camera is None
+                else None,
             ),
         )
 
