@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import uuid
 from pathlib import Path
 
 from ntgcalls import FileError
@@ -29,6 +30,7 @@ class Play(Scaffold):
         chat_id: int | str,
         stream: str | Path | InputDevice | Stream | None = None,
         config: CallConfig | GroupCallConfig | None = None,
+        playback_id: str | None = None,
     ):
         chat_id = await self.resolve_chat_id(chat_id)
         is_p2p = chat_id > 0  # type: ignore
@@ -38,8 +40,10 @@ class Play(Scaffold):
             raise ValueError(
                 'Group call config must be provided for group calls',
             )
+        playback_id = playback_id or uuid.uuid4().hex
         media_description = await StreamParams.get_stream_params(
             stream,
+            playback_id,
         )
         is_presentation = media_description.screen is not None
 
