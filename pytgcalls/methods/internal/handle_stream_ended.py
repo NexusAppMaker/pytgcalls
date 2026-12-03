@@ -12,12 +12,14 @@ class HandleStreamEnded(Scaffold):
         chat_id: int,
         stream_type: StreamType,
         device: StreamDevice,
+        playback_id: str,
     ):
         await self._propagate(
             StreamEnded(
                 chat_id,
                 StreamEnded.Type.from_raw(stream_type),
                 Device.from_raw(device),
+                playback_id,
             ),
             self,
         )
