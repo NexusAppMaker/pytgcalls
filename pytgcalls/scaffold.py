@@ -73,6 +73,7 @@ class Scaffold(HandlersHolder):
         chat_id: int,
         stream_type: StreamType,
         device: StreamDevice,
+        playback_id: str,
     ):
         pass
 
