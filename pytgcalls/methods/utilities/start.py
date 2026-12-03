@@ -32,10 +32,10 @@ class Start(Scaffold):
                 self._handle_mtproto()
 
             self._binding.on_stream_end(
-                lambda chat_id, stream_type, device: (
+                lambda chat_id, stream_type, device, playback_id: (
                     asyncio.run_coroutine_threadsafe(
                         self._handle_stream_ended(
-                            chat_id, stream_type, device
+                            chat_id, stream_type, device, playback_id
                         ),
                         self.loop,
                     )
