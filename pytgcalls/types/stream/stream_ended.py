@@ -25,7 +25,9 @@ class StreamEnded(Update):
         chat_id: int,
         stream_type: Type,
         device: Device,
+        playback_id: str = '',
     ):
         super().__init__(chat_id)
         self.stream_type = stream_type
         self.device = device
+        self.playback_id = playback_id
